@@ -24,3 +24,8 @@ function convertFahrenheitToCelsius(fahrenheit) {
 var fahrenheitValue2 = 77;
 var celsiusValue2 = convertFahrenheitToCelsius(fahrenheitValue2);
 console.log(fahrenheitValue2 + "°F is equal to " + celsiusValue2 + "°C");
+
+// Note
+// Parameter function adalah variabel yang digunakan untuk menerima nilai saat function dipanggil. Parameter dapat memiliki nilai default jika tidak diberikan saat pemanggilan function.
+// Argument adalah nilai yang diberikan saat memanggil function. Argument akan diteruskan ke parameter function untuk digunakan dalam proses di dalam function. Argument ini bisa berupa nilai literal, variabel, atau hasil dari ekspresi lainnya.
+
