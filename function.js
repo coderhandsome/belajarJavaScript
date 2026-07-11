@@ -63,3 +63,13 @@ function convertCelsiusToFahrenheitP3(temperature) {
 }
 let hasilKalkulas = convertCelsiusToFahrenheitP3(10); // Output: 50
 console.log(convertCelsiusToFahrenheitP3()); // Output: 50
+
+// Menggunakan sintanksis assignment operator untuk memberikan nilai default pada parameter function
+function convertCelsiusToFahrenheitP4(temperature = 50) {
+  const temperatureInFahrenheit = (9 / 5) * temperature + 32;
+  return temperatureInFahrenheit;
+}
+// Memanggil function tanpa memberikan argument akan menggunakan nilai default parameter function
+console.log(convertCelsiusToFahrenheitP4()); // Output: 122
+// Mengubah nilai argument saat memanggil function akan mengubah nilai default parameter function
+console.log(convertCelsiusToFahrenheitP4(10)); // Output: 50
