@@ -73,3 +73,38 @@ function convertCelsiusToFahrenheitP4(temperature = 50) {
 console.log(convertCelsiusToFahrenheitP4()); // Output: 122
 // Mengubah nilai argument saat memanggil function akan mengubah nilai default parameter function
 console.log(convertCelsiusToFahrenheitP4(10)); // Output: 50
+
+// =================== Return Value ===================
+function sumNumbers(a, b) {
+  const result = a + b;
+  return result;
+}
+const result = console.log('5 + 10 = ' + sumNumbers(5, 10));
+console.log(result); // Output: 15
+
+/* Jika function tidak memiliki return statement, maka function akan mengembalikan nilai undefined secara default.  
+Function yang memiliki return statement akan mengembalikan nilai yang ditentukan dalam return statement. Nilai ini dapat digunakan di luar function, misalnya untuk disimpan dalam variabel atau digunakan sebagai argumen untuk function lain. */
+
+// Function akan terhenti eksekusinya saat return statement dijalankan, sehingga kode setelah return statement tidak akan dieksekusi. 
+function generateGreetingWorldMessage() {
+  return "Hello, World!";
+  console.log("This line will not be executed."); // Kode ini tidak akan dieksekusi
+}
+
+// =================== Function Expression ===================
+/* Function expression adalah function yang didefinisikan sebagai ekspresi.
+Function expression dapat disimpan dalam variabel, array, atau objek. 
+Function expression tidak memiliki nama (anonymous function) dan tidak 
+dapat dipanggil sebelum didefinisikan karena tidak mengalami hoisting. */
+
+const sumNumbersExpression = function(a, b) {
+  return a + b;
+};
+console.log(sumNumbersExpression(5, 10)); // Output: 15
+
+// =================== Arrow Function ===================
+/* Arrow function adalah sintaksis yang lebih ringkas untuk menulis function expression. 
+Arrow function menggunakan tanda panah (=>) untuk mendefinisikan function. 
+Arrow function tidak memiliki binding untuk this, arguments, super, atau new.target. */
+const sumNumbersArrow = (a, b) => a + b;
+console.log(sumNumbersArrow(5, 10)); // Output: 15
