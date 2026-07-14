@@ -102,6 +102,64 @@ const sumNumbersExpression = function(a, b) {
 };
 console.log(sumNumbersExpression(5, 10)); // Output: 15
 
+// Menjadi First-Class Citizen
+/* Function expression dapat digunakan sebagai first-class citizen, artinya function dapat diperlakukan seperti nilai lainnya. 
+Function expression dapat disimpan dalam variabel, array, atau objek, dan dapat diteruskan sebagai argumen ke function lain atau dikembalikan sebagai nilai dari function lain. */
+
+function multiply(a, b) {
+  return a * b;
+}
+
+function calculate(operation, a, b) {
+  return operation(a, b);
+}
+
+const resultNum = calculate(multiply, 5, 10);
+console.log(resultNum); // Output: 50 
+
+// Closure
+/* Function expression dapat membentuk closure, yaitu kemampuan function untuk mengakses variabel dari lingkup luar (outer scope) meskipun function tersebut dieksekusi di lingkup yang berbeda. 
+Closure memungkinkan function untuk "mengingat" variabel dari lingkup luar saat function tersebut didefinisikan. */
+function createCounter() {
+  let count = 0; // Variabel count berada di lingkup luar (outer scope) dari function increment 
+  return function increment() {
+    count++;
+    return count;
+  };
+}
+const counter = createCounter();
+console.log(counter()); // Output: 1
+console.log(counter()); // Output: 2
+console.log(counter()); // Output: 3
+
+// Membuat instance baru dari counter
+const counter2 = createCounter();
+console.log(counter2()); // Output: 1
+console.log(counter2()); // Output: 2
+console.log(counter2()); // Output: 3
+
+// Higher-Order Function
+/* Function expression dapat digunakan sebagai higher-order function, yaitu function yang menerima function lain sebagai argumen atau mengembalikan function lain sebagai nilai. 
+Higher-order function memungkinkan kita untuk membuat fungsi yang lebih fleksibel dan dapat digunakan kembali. */
+// 1. Ini fungsi biasa (akan digunakan sebagai callback)
+function sapaHalo(nama) {
+  return `Halo, ${nama}!`;
+}
+
+// 2. Ini adalah Higher-Order Function karena menerima fungsi lain ('aksi') sebagai argumen
+function prosesPengguna(namaPengguna, aksi) {
+  console.log("Memproses data...");
+  return aksi(namaPengguna); // Menjalankan fungsi yang dikirim
+}
+
+// 3. Cara memanggilnya: kita oper fungsi 'sapaHalo' ke dalam 'prosesPengguna'
+const hasil = prosesPengguna("Budi", sapaHalo);
+console.log(hasil); 
+// Output:
+// Memproses data...
+// Halo, Budi!
+
+
 // =================== Arrow Function ===================
 /* Arrow function adalah sintaksis yang lebih ringkas untuk menulis function expression. 
 Arrow function menggunakan tanda panah (=>) untuk mendefinisikan function. 
